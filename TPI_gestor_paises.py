@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # TPI_gestor_paises.py
 # Gestión de datos de países: lectura CSV, CRUD básico, filtros, ordenamientos, estadísticas.
 # Archivo comentado paso a paso para facilitar lectura.
@@ -119,10 +118,10 @@ def agregar_pais(paises: List[Dict]) -> None:
     """
     Solicita al usuario los datos para crear un nuevo país y lo añade a la lista.
     Validaciones:
-    - Nombre no vacío.
-    - No duplicar por nombre (comparación case-insensitive).
+    - Nombre no este vacío.
+    - No se pueda duplicar nombre (comparación case-insensitive).
     - Población y superficie deben ser enteros.
-    - Continente no vacío.
+    - Continente no sea vacío.
     """
     nombre = input("Nombre: ").strip()
     if not nombre:
@@ -246,7 +245,7 @@ def ordenar_paises(paises: List[Dict], clave: str, descendente: bool=False) -> L
     """
     Ordena y devuelve una nueva lista de países según la clave solicitada.
     - 'clave' debe ser una de las definidas en CAMPOS: 'nombre', 'poblacion', 'superficie'.
-    - 'descendente' controla el sentido del orden.
+    - Ascendente ,'descendente' controla el sentido del orden.
     - Si la clave es inválida devuelve la lista sin cambios (y muestra un mensaje).
     """
     if clave not in CAMPOS:
@@ -275,7 +274,7 @@ def estadisticas(paises: List[Dict]) -> Dict:
     if not paises:
         return stats
 
-    # Encontrar país con mayor y menor población usando max/min con key.
+    # Encontrar país con mayor y menor población usando max/min.
     mayor = max(paises, key=lambda x: x["poblacion"])
     menor = min(paises, key=lambda x: x["poblacion"])
 
@@ -289,7 +288,7 @@ def estadisticas(paises: List[Dict]) -> Dict:
         c = p["continente"]
         conteo_continente[c] = conteo_continente.get(c, 0) + 1
 
-    # Empaquetamos resultados en el dict de salida
+    # Mostramos resultados en el dict de salida
     stats["mayor_poblacion"] = mayor
     stats["menor_poblacion"] = menor
     stats["promedio_poblacion"] = promedio_pob
@@ -305,7 +304,7 @@ def mostrar_paises(paises: List[Dict]) -> None:
     """
     Muestra en consola la lista de países en formato tabular sencillo.
     - Si la lista está vacía informa al usuario.
-    - Formatea números con separador de miles para mejor legibilidad.
+    - Formatea números con separador (comas) de miles para mejor legibilidad.
     """
     if not paises:
         print("No hay países para mostrar.")
